@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bisnis Kecantikan</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* CSS untuk Tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: #d586cf;
+            color: white;
+            padding: 20px;
+            display: none; /* Agar muncul dengan efek fade in */
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: yellow;
+        }
+        .content {
+            padding: 20px;
+            display: none; /* Efek fade in */
+        }
+        .container {
+            padding: 20px;
+            background: #f9f9f9;
+            display: none; /* Efek fade in */
+        }
+        .product {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .product-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            opacity: 0.7; /* Untuk efek hover fade in */
+        }
+        .product-item:hover {
+            opacity: 1;
+            transition: 0.5s;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 10px;
+            margin-top: 10px;
+            background: #e694eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .cta-button:hover {
+            background: #d17bbe;
+        }
+        footer {
+            background: #222;
+            color: white;
+            padding: 10px;
+            margin-top: 20px;
+            display: none; /* Efek fade in */
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px black;
+            text-align: center;
+            width: 300px;
+        }
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 20px;
+            color: red;
+        }
+        /* Form */
+        form input, form textarea {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            background: #e694eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #d17bbe;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bisnis Kecantikan</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">Tentang</a>
+            <a href="#produk">Produk</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section id="home" class="content">
+        <h2>Selamat Datang di Bisnis Kecantikan Kami</h2>
+        <p>Kami menyediakan produk berkualitas tinggi untuk kebutuhan kecantikan Anda.</p>
+    </section>
+
+    <!-- Tentang Bisnis -->
+    <section id="about" class="content">
+        <h2>About This Business</h2>
+        <p>Kami adalah perusahaan yang bergerak di bidang kecantikan</p>
+    </section>
+
+    <!-- Produk -->
+    <section id="produk" class="container">
+        <h2>Temukan Produk Terbaik untuk Anda</h2>
+        <div class="product">
+            <div class="product-item">
+                <h3>Produk 1</h3>
+                <img src="peeling.jpg" alt="Peeling Exfoliation">
+                <p>Peeling Exfoliation Membantu Memperbaiki Kulit Anda</p>
+                <a href="#" class="cta-button">Beli Sekarang</a>
+            </div>
+            <div class="product-item">
+                <h3>Produk 2</h3>
+                <img src="cleanser.jpg" alt="Gentle Cleanser">
+                <p>Gentle Cleanser Dengan 5X Ceramide Membuat Kulit Anda Terasa Halus</p>
+                <a href="#" class="cta-button">Beli Sekarang</a>
+            </div>
+            <div class="product-item">
+                <h3>Produk 3</h3>
+                <img src="sunscreen.jpg" alt="Matte Sunscreen">
+                <p>Matte Sunscreen dengan SPF 50 PA+++ Melindungi Dari Sinar Matahari</p>
+                <a href="#" class="cta-button">Beli Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="content">
+        <h2>Hubungi Kami</h2>
+        <p>Jika Anda memiliki pertanyaan, silakan kirimkan pesan kepada kami.</p>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Nama" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <textarea id="message" placeholder="Pesan Anda" required></textarea>
+            <button type="submit">Kirim</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Hak Dilindungi</p>
+    </footer>
+
+    <!-- Modal Popup -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Hubungi Kami</h2>
+            <p>Email: contoh@email.com</p>
+            <p>Telepon: 0812-3456-7890</p>
+            <p>Alamat: Jl. Contoh No. 123, Jakarta</p>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Efek fade in saat halaman dimuat
+            $("header, .content, .container, footer").fadeIn(2000);
+
+            // Validasi Form Kontak
+            $("#contactForm").submit(function(event) {
+                event.preventDefault();
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let message = $("#message").val().trim();
+
+                if (name === "" || email === "" || message === "") {
+                    alert("Harap isi semua field!");
+                } else {
+                    alert("Pesan berhasil dikirim!");
+                    $("#contactForm")[0].reset();
+                }
+            });
+
+            // Modal Popup dengan fade in/out
+            $("#kontak").click(function() {
+                $("#modal").fadeIn();
+            });
+            $(".close").click(function() {
+                $("#modal").fadeOut();
+            });
+
+            // Smooth Scrolling
+            $("nav a").click(function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    $("html, body").animate({
+                        scrollTop: $(this.hash).offset().top
+                    }, 800);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
